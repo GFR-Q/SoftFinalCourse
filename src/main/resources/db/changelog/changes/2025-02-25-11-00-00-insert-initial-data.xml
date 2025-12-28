@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Roles -->
+    <changeSet id="insert-roles" author="student">
+        <insert tableName="t_permissions">
+            <column name="id" valueNumeric="1"/>
+            <column name="permission" value="ROLE_ADMIN"/>
+        </insert>
+        <insert tableName="t_permissions">
+            <column name="id" valueNumeric="2"/>
+            <column name="permission" value="ROLE_USER"/>
+        </insert>
+        <insert tableName="t_permissions">
+            <column name="id" valueNumeric="3"/>
+            <column name="permission" value="ROLE_REVIEWER"/>
+        </insert>
+    </changeSet>
+
+    <!-- Users (password: 1234) -->
+    <changeSet id="insert-users" author="student">
+        <insert tableName="t_users">
+            <column name="id" valueNumeric="1"/>
+            <column name="email" value="admin@gamehub.kz"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="GameHub Admin"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="t_users">
+            <column name="id" valueNumeric="2"/>
+            <column name="email" value="reviewer@gamehub.kz"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="Pro Reviewer"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="t_users">
+            <column name="id" valueNumeric="3"/>
+            <column name="email" value="user@gamehub.kz"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="Regular Player"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+    </changeSet>
+
+    <!-- Users -> Roles -->
+    <changeSet id="insert-users-roles" author="student">
+        <insert tableName="t_users_roles">
+            <column name="user_id" valueNumeric="1"/>
+            <column name="roles_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="t_users_roles">
+            <column name="user_id" valueNumeric="2"/>
+            <column name="roles_id" valueNumeric="3"/>
+        </insert>
+
+        <insert tableName="t_users_roles">
+            <column name="user_id" valueNumeric="3"/>
+            <column name="roles_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+    <!-- Genres -->
+    <changeSet id="insert-genres" author="student">
+        <insert tableName="t_genres">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Action &amp; Adventure"/>
+            <column name="description" value="Fast-paced gameplay and exploration"/>
+        </insert>
+        <insert tableName="t_genres">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Strategy"/>
+            <column name="description" value="Planning, tactics, and long-term decisions"/>
+        </insert>
+    </changeSet>
+
+    <!-- Games -->
+    <changeSet id="insert-games" author="student">
+        <insert tableName="t_games">
+            <column name="id" valueNumeric="1"/>
+            <column name="name" value="Skybound Legends"/>
+            <column name="description" value="Open-world adventure with aerial combat."/>
+            <column name="play_time_hours" valueNumeric="25"/>
+        </insert>
+        <insert tableName="t_games">
+            <column name="id" valueNumeric="2"/>
+            <column name="name" value="Iron Tactics"/>
+            <column name="description" value="Turn-based strategy with deep unit customization."/>
+            <column name="play_time_hours" valueNumeric="40"/>
+        </insert>
+    </changeSet>
+
+    <!-- Ratings -->
+    <changeSet id="insert-ratings" author="student">
+        <insert tableName="t_ratings">
+            <column name="id" valueNumeric="1"/>
+            <column name="user_id" valueNumeric="2"/>
+            <column name="game_id" valueNumeric="1"/>
+            <column name="score" valueNumeric="92"/>
+            <column name="rank" value="S"/>
+        </insert>
+        <insert tableName="t_ratings">
+            <column name="id" valueNumeric="2"/>
+            <column name="user_id" valueNumeric="2"/>
+            <column name="game_id" valueNumeric="2"/>
+            <column name="score" valueNumeric="84"/>
+            <column name="rank" value="A"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

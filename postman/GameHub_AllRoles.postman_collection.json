@@ -1,0 +1,610 @@
+{
+  "info": {
+    "name": "GameHub Minimal API - All Roles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@gamehub.kz"
+    },
+    {
+      "key": "adminPassword",
+      "value": "1234"
+    },
+    {
+      "key": "userEmail",
+      "value": "user@gamehub.kz"
+    },
+    {
+      "key": "userPassword",
+      "value": "1234"
+    },
+    {
+      "key": "reviewerEmail",
+      "value": "reviewer@gamehub.kz"
+    },
+    {
+      "key": "reviewerPassword",
+      "value": "1234"
+    },
+    {
+      "key": "userId",
+      "value": "2"
+    },
+    {
+      "key": "reviewerUserId",
+      "value": "3"
+    },
+    {
+      "key": "deleteUserId",
+      "value": "999"
+    },
+    {
+      "key": "gameId",
+      "value": "1"
+    },
+    {
+      "key": "genreId",
+      "value": "1"
+    },
+    {
+      "key": "ratingId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "PUBLIC",
+      "item": [
+        {
+          "name": "Register new user (public)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@gamehub.kz\",\n  \"password\": \"1234\",\n  \"fullName\": \"New User\"\n}"
+            },
+            "description": "Public registration endpoint"
+          }
+        },
+        {
+          "name": "Get all games (public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "games"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get all genres (public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/genres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "genres"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE_USER",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {
+            "key": "username",
+            "value": "{{userEmail}}",
+            "type": "string"
+          },
+          {
+            "key": "password",
+            "value": "{{userPassword}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Get ratings by game (auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings/game/{{gameId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings",
+                "game",
+                "{{gameId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get ratings by user (auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings/user/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings",
+                "user",
+                "{{userId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update my profile (auth)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}",
+                "profile"
+              ],
+              "query": [
+                {
+                  "key": "fullName",
+                  "value": "User Updated",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Change my password (auth)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}",
+                "change-password"
+              ],
+              "query": [
+                {
+                  "key": "oldPass",
+                  "value": "{{userPassword}}"
+                },
+                {
+                  "key": "newPass",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE_REVIEWER",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {
+            "key": "username",
+            "value": "{{reviewerEmail}}",
+            "type": "string"
+          },
+          {
+            "key": "password",
+            "value": "{{reviewerPassword}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Create rating for game (reviewer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{reviewerUserId}}\",\n  \"gameId\": \"{{gameId}}\",\n  \"score\": 88,\n  \"rank\": \"A\",\n  \"comment\": \"Solid gameplay\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get ratings by game (auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings/game/{{gameId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings",
+                "game",
+                "{{gameId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get ratings by user (auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings/user/{{reviewerUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings",
+                "user",
+                "{{reviewerUserId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE_ADMIN",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {
+            "key": "username",
+            "value": "{{adminEmail}}",
+            "type": "string"
+          },
+          {
+            "key": "password",
+            "value": "{{adminPassword}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Admin create USER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/admin-create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "admin-create"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ROLE_USER"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"created_user@gamehub.kz\",\n  \"password\": \"1234\",\n  \"fullName\": \"Created User\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin create REVIEWER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/admin-create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "admin-create"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ROLE_REVIEWER"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"created_reviewer@gamehub.kz\",\n  \"password\": \"1234\",\n  \"fullName\": \"Created Reviewer\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get all users (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get user by id (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Block/unblock user (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/block",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}",
+                "block"
+              ],
+              "query": [
+                {
+                  "key": "blocked",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create genre (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/genres",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "genres"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"RPG\",\n  \"description\": \"Role-playing games\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create game (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "games"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nebula Quest\",\n  \"description\": \"Story-driven sci-fi RPG\",\n  \"playTimeHours\": 30,\n  \"genreId\": \"{{genreId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create rating as admin (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"gameId\": \"{{gameId}}\",\n  \"score\": 95,\n  \"rank\": \"S\",\n  \"comment\": \"Admin test review\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get all ratings (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete rating (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ratings/{{ratingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ratings",
+                "{{ratingId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete user (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{deleteUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{deleteUserId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

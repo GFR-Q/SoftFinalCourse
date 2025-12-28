@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- 1. Роли -->
+    <changeSet id="test-insert-roles" author="student">
+        <insert tableName="t_permissions"><column name="permission" value="ROLE_ADMIN"/></insert>
+        <insert tableName="t_permissions"><column name="permission" value="ROLE_STUDENT"/></insert>
+    </changeSet>
+
+    <!-- 2. Факультет (ID=1) -->
+    <changeSet id="test-insert-faculty" author="student">
+        <insert tableName="t_genres">
+            <column name="name" value="Test Genre"/>
+            <column name="description" value="Testing"/>
+        </insert>
+    </changeSet>
+
+    <!-- 3. Группа (ID=1) -->
+    <changeSet id="test-insert-group" author="student">
+        <insert tableName="t_clans">
+            <column name="name" value="TEST-G1"/>
+            <column name="genre_id" value="1"/>
+        </insert>
+    </changeSet>
+
+    <!-- 4. Пользователь (ID=1) -->
+    <changeSet id="test-insert-user" author="student">
+        <insert tableName="t_users">
+            <column name="email" value="testuser@test.com"/>
+            <column name="password" value="1234"/>
+            <column name="full_name" value="Test User"/>
+        </insert>
+    </changeSet>
+
+    <!-- 5. ПРЕПОДАВАТЕЛЬ (ID=1) - Нужно для тестов Release -->
+    <changeSet id="test-insert-teacher" author="student">
+        <insert tableName="t_reviewers">
+            <column name="user_id" value="1"/>
+            <column name="genre_id" value="1"/>
+            <column name="reviewer_rank" value="Professor"/>
+        </insert>
+    </changeSet>
+
+    <!-- 6. Курс (ID=1) -->
+    <changeSet id="test-insert-course" author="student">
+        <insert tableName="t_games">
+            <column name="name" value="Java Basics"/>
+            <column name="play_time_hours" value="5"/>
+            <column name="description" value="Intro course"/>
+        </insert>
+    </changeSet>
+
+    <!-- 7. РАСПИСАНИЕ (ID=1) - Нужно для тестов PlaySession -->
+    <changeSet id="test-insert-schedule" author="student">
+        <insert tableName="t_releases">
+            <column name="game_id" value="1"/>
+            <column name="reviewer_id" value="1"/>
+            <column name="clan_id" value="1"/>
+            <column name="release_day" value="Monday"/>
+            <column name="release_time" value="10:00"/>
+            <column name="platform" value="101"/>
+        </insert>
+    </changeSet>
+
+    <!-- 8. Студент (ID=1) -->
+    <changeSet id="test-insert-student" author="student">
+        <insert tableName="t_players">
+            <column name="user_id" value="1"/>
+            <column name="clan_id" value="1"/>
+            <column name="player_id_card" value="ST-001"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
