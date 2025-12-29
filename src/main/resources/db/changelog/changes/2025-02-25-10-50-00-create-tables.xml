@@ -5,7 +5,6 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <!-- Permissions (roles) -->
     <changeSet id="create-permissions-table" author="student">
         <createTable tableName="t_permissions">
             <column name="id" type="bigint" autoIncrement="true">
@@ -17,7 +16,6 @@
         </createTable>
     </changeSet>
 
-    <!-- Users -->
     <changeSet id="create-users-table" author="student">
         <createTable tableName="t_users">
             <column name="id" type="bigint" autoIncrement="true">
@@ -34,7 +32,6 @@
         </createTable>
     </changeSet>
 
-    <!-- User -> Roles (Many-to-Many, does NOT count as entity per requirements) -->
     <changeSet id="create-users-roles-table" author="student">
         <createTable tableName="t_users_roles">
             <column name="user_id" type="bigint">
@@ -54,7 +51,6 @@
                                  constraintName="fk_users_roles_role"/>
     </changeSet>
 
-    <!-- Genres -->
     <changeSet id="create-genres-table" author="student">
         <createTable tableName="t_genres">
             <column name="id" type="bigint" autoIncrement="true">
@@ -67,7 +63,6 @@
         </createTable>
     </changeSet>
 
-    <!-- Games -->
     <changeSet id="create-games-table" author="student">
         <createTable tableName="t_games">
             <column name="id" type="bigint" autoIncrement="true">
@@ -81,7 +76,6 @@
         </createTable>
     </changeSet>
 
-    <!-- Ratings (reviews) -->
     <changeSet id="create-ratings-table" author="student">
         <createTable tableName="t_ratings">
             <column name="id" type="bigint" autoIncrement="true">

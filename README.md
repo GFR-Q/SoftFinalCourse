@@ -1,15 +1,11 @@
 # GameHub (Minimal, 1 студент)
 
-Проект под регламент: Spring Boot + Spring Security + DTO (Request/Response) + MapStruct + Liquibase + Unit tests (JUnit + Mockito) + Postman + README.
-
-## 1) Сущности (ровно 5)
+## 1) Сущности
 1. `User` — пользователь системы  
 2. `Permission` — роль (ROLE_ADMIN / ROLE_USER / ROLE_REVIEWER)  
 3. `Game` — игра  
 4. `Genre` — жанр  
 5. `Rating` — отзыв/оценка (user + game + score + rank)
-
-> Таблица связки Many-to-Many (`t_users_roles`) не считается сущностью.
 
 ## 2) Роли и доступ
 - **ROLE_ADMIN**: управление пользователями + создание игр/жанров + просмотр/удаление рейтингов  
@@ -40,7 +36,7 @@
 - `GET /api/ratings` — все рейтинги (ADMIN)
 - `DELETE /api/ratings/{id}` — удалить (ADMIN)
 
-## 4) Тестовые аккаунты (Liquibase)
+## 4) Тестовые аккаунты
 Пароль везде: `1234`
 - `admin@gamehub.kz` (ROLE_ADMIN)
 - `reviewer@gamehub.kz` (ROLE_REVIEWER)
